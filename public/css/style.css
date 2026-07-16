@@ -1,0 +1,418 @@
+@charset "utf-8";
+
+/* -------------------- FONT -------------------- */
+/* medium */
+@font-face {
+    font-family: "niku";
+    src: url("../fonts/nikumaru.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+
+/* -------------------- ALL -------------------- */
+body {
+    color: #333;
+    font-family: "niku";
+    background-color: #FFFDF9;
+}
+
+.wrapper {
+    width: 900px;
+    margin: 0 auto;
+}
+
+.section-title {
+    width: 90%;
+    margin: 0 auto 40px auto;
+}
+
+@media screen and (max-width: 900px) {
+    .wrapper {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .section-title {
+        margin: 0 auto 20px auto;
+    }
+}
+
+
+/* -------------------- HEADER -------------------- */
+#header {
+    padding: 16px 60px;
+    /* FLEX */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: solid 4px #333
+}
+
+#header h1,
+#header div {
+    width: 200px;
+}
+
+@media screen and (max-width: 747px) {
+    #header {
+        padding: 20px 20px;
+    }
+
+    #header h1,
+    #header div {
+        width: 150px;
+    }
+}
+
+@media screen and (max-width: 747px) {
+    #header {
+        padding: 10px 10px;
+    }
+
+    #header h1,
+    #header div {
+        width: 120px;
+    }
+
+}
+
+
+
+/* -------------------- FV -------------------- */
+#fv {
+    padding: 80px 0;
+    /* BACK GROUND */
+    background-image: url(../images/omochi-fv-back.jpg);
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-bottom: solid 6px #333;
+}
+
+#fv div {
+    width: 60%;
+    margin: 0 60px 0 auto;
+}
+
+@media screen and (max-width: 747px) {
+    #fv {
+        padding: 80px 0;
+    }
+
+    #fv div {
+        margin: 0 40px 0 auto;
+    }
+}
+
+@media screen and (max-width: 545px) {
+    #fv {
+        padding: 20px 0;
+        border-bottom: solid 4px #333;
+    }
+
+    #fv div {
+        width: 70%;
+        margin: 0 20px 0 auto;
+    }
+}
+
+
+/* -------------------- POINTS / SYSTEM -------------------- */
+#points-sistem {
+    padding: 100px 0;
+    /* BACK GROUND */
+    background-image: url(../images/omochi-all-back.png);
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+#points-sistem .points {
+    margin-bottom: 100px;
+}
+
+@media screen and (max-width: 747px) {
+    #points-sistem {
+        padding: 60px 0;
+    }
+
+    #points-sistem .points {
+        margin-bottom: 60px;
+    }
+}
+
+
+@media screen and (max-width: 545px) {
+    #points-sistem {
+        padding: 40px 0;
+    }
+
+    #points-sistem .points {
+        margin-bottom: 40px;
+    }
+}
+
+
+/* -------------------- CV -------------------- */
+#cv {
+    padding: 120px 0;
+    border-top: 6px solid #333;
+    border-bottom: 6px solid #333;
+    position: relative;
+    /* BACK GROUND */
+    background-image: url(../images/omochi-cv-back.jpg);
+    background-position: top center;
+    background-size: cover;
+}
+
+#cv .cv-text {
+    width: 90%;
+    margin: 0 auto;
+}
+
+#cv .cv-btn {
+    position: absolute;
+    width: 50%;
+    bottom: 100px;
+    right: 0;
+    left: 0;
+    margin: auto;
+}
+
+@media screen and (max-width: 747px) {
+    #cv {
+        padding: 70px 0;
+    }
+
+    #cv .cv-text {
+        width: 100%;
+    }
+
+    #cv .cv-btn {
+        bottom: 80px;
+    }
+}
+
+@media screen and (max-width: 545px) {
+    #cv {
+        padding: 50px 0;
+    }
+
+    #cv .cv-btn {
+        bottom: 50px;
+    }
+}
+
+
+
+/* -------------------- FLOW -------------------- */
+#flow-item {
+    padding: 100px 0;
+    /* BACK GROUND */
+    background-image: url(../images/omochi-all-back.png);
+    background-position: top center;
+    background-size: cover;
+}
+
+#flow-item .flow {
+    margin-bottom: 100px;
+}
+
+#flow-item .flow div:nth-of-type(1) {
+    margin-bottom: 60px;
+}
+
+@media screen and (max-width: 747px) {
+    #flow-item {
+        padding: 60px 0;
+    }
+
+    #flow-item .flow {
+        margin-bottom: 60px;
+    }
+
+    #flow-item .flow div:nth-of-type(1) {
+        margin-bottom: 40px;
+    }
+}
+
+@media screen and (max-width: 545px) {
+    #flow-item {
+        padding: 40px 0;
+    }
+
+    #flow-item .flow {
+        margin-bottom: 40px;
+    }
+}
+
+/* -------------------- Q&A -------------------- */
+#qa {
+    padding: 100px 0;
+    /* BACK GROUND */
+    background-image: url(../images/omochi-all-back.png);
+    background-position: top center;
+    background-size: cover;
+}
+
+@media screen and (max-width: 747px) {
+    #qa {
+        padding: 60px 0;
+    }
+}
+
+@media screen and (max-width: 545px) {
+    #qa {
+        padding: 40px 0;
+    }
+}
+
+/* -------------------- FOOTER -------------------- */
+#footer {
+    border-top: solid 6px #333;
+    padding: 40px 0;
+}
+
+#footer div {
+    width: 200px;
+    margin: 0 auto 40px auto;
+}
+
+#footer ul {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+#footer ul li a {
+    padding: 0 10px;
+}
+
+#footer ul li a:hover {
+    opacity: .7;
+}
+
+#footer p {
+    text-align: center;
+}
+
+@media screen and (max-width: 600px) {
+    #footer div {
+        width: 160px;
+        margin: 0 auto 20px auto;
+    }
+
+    #footer ul {
+        margin-bottom: 20px;
+    }
+}
+
+
+@media screen and (max-width: 600px) {
+    #footer div {
+        width: 240px;
+        margin: 0 auto 20px auto;
+    }
+
+    #footer ul {
+        margin-bottom: 20px;
+        flex-direction: column;
+    }
+    #footer ul li{
+        padding:12px;
+        box-sizing: border-box;
+    }
+}
+
+.box_in{
+	width:90%;
+	 max-width:1100px;
+	padding: 60px 0 60px 0;
+	margin: 0px auto;
+	text-align: left;
+}
+.title_text_c{
+    width: 100%;
+    padding: 0px 0 0 0;
+	text-align:center;
+}
+.title_text_c h2 {
+	letter-spacing:2px;
+	font-size:48px;
+	line-height:48px;
+	text-align:center;
+	padding:20px;
+
+}
+ul.service li{
+    padding:15px 0;
+}
+ul.service li h3{
+    font-size:18px;
+
+    font-weight: bold;
+}
+ul.service li p{
+    line-height: 2;
+    font-size:16px;
+
+}
+table.company{
+    margin:20px auto;
+    table-layout: fixed;
+    width:550px;
+    border-collapse: collapse;
+}
+table.company th{
+    font-size:14px;
+    padding:10px;
+    border:1px solid #000;
+}
+table.company td{
+    font-size:14px;
+    padding:10px;
+    border:1px solid #000;
+}
+div.pp{
+    padding:20px;
+    box-sizing: border-box;
+}
+div.pp h3{
+    font-size:18px;
+    padding:15px 0 15px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+div.pp p{
+    line-height: 2;
+    font-size:16px;
+}
+
+
+@media screen and (max-width: 600px) {
+    .box_in{
+        width: 90%;
+        padding: 30px 0 30px 0;
+        margin: 0px auto;
+        text-align: left;
+    }
+    .title_text_c{
+        width: 100%;
+        padding: 0px 0 0 0;
+        text-align:center;
+    }
+    .title_text_c h2 {
+        font-size:28px;
+        line-height:28px;
+        text-align:center;
+        padding:20px;
+    }
+    table.company{
+        width:100%;
+    }
+
+}
+
+

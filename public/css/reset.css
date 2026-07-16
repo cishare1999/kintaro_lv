@@ -1,0 +1,404 @@
+@charset "utf-8";
+
+
+/* リセット */
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-style: normal;
+	font-weight: normal;
+	font-size: 100%;
+	vertical-align: baseline;
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+menu,
+nav,
+section {
+	display: block;
+}
+
+a {
+	text-decoration: none;
+}
+
+ul,
+ol {
+	list-style: none;
+}
+
+img {
+	vertical-align: top;
+	border: 0;
+}
+
+button {
+	font-size: 100%;
+}
+
+.clear {
+	clear: both;
+}
+
+blockquote,
+q {
+	quotes: none;
+}
+
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+	content: '';
+	content: none;
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+	display: block;
+}
+
+input,
+textarea {
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+	table-layout: fixed;
+}
+
+pre {
+	overflow: auto;
+}
+
+
+html {
+	font-family: "ヒラギノ角ゴ ProN W3", Hiragino Kaku Gothic ProN, "メイリオ", Meiryo, sans-serif;
+	font-size: 16px;
+	line-height: 1.8;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+}
+
+* {
+	max-width: 100%;
+}
+
+.sp {
+	display: none;
+}
+
+.tb {
+	display: none;
+}
+
+.pc {
+	display: block;
+}
+
+@media screen and (max-width: 520px) {
+	.sp {
+		display: block;
+	}
+
+	.tb {
+		display: block;
+	}
+
+	.pc {
+		display: none;
+	}
+}
+
+@media screen and (max-width: 750px) {
+	.sp {
+		display: block;
+	}
+
+	.tb {
+		display: block;
+	}
+
+	.pc {
+		display: none;
+	}
+}
+
+
+
+/* jqスクロールCSS */
+.fade-in {
+	opacity: 0;
+	transition-duration: 500ms;
+	transition-property: opacity, transform;
+}
+
+.fade-in-up {
+	transform: translate(0, 50px);
+}
+
+.fade-in-down {
+	transform: translate(0, -50px);
+}
+
+.fade-in-left {
+	transform: translate(-50px, 0);
+}
+
+.fade-in-right {
+	transform: translate(50px, 0);
+}
+
+
+.scroll-in {
+	opacity: 1;
+	transform: translate(0, 0);
+}
+
+/*追加*/
+.poyoyon2 {
+	animation: poyoyon2 1.3s infinite;
+}
+
+.poyoyon2:hover {
+	animation-play-state: paused;
+}
+
+@keyframes poyoyon2 {
+	0% {
+		transform: scale(1.0, 1.0) translate(0, 0);
+	}
+
+	15% {
+		transform: scale(0.98, 0.9) translate(0, 5px);
+	}
+
+	30% {
+		transform: scale(1.02, 1.0) translate(0, 8px);
+	}
+
+	50% {
+		transform: scale(0.98, 1.05) translate(0, -8px);
+	}
+
+	70% {
+		transform: scale(1.0, 0.9) translate(0, 5px);
+	}
+
+	100% {
+		transform: scale(1.0, 1.0) translate(0, 0);
+	}
+
+	0%,
+	100% {
+		opacity: 1;
+	}
+}
+
+
+.slidein {
+	animation: slideIn 1s cubic-bezier(0.25, 1, 0.5, 1) 1 forwards;
+}
+
+@keyframes slideIn {
+	0% {
+		transform: translateX(-180px);
+		opacity: 0;
+	}
+
+	100% {
+		transform: translateX(0);
+	}
+
+	40%,
+	100% {
+		opacity: 1;
+	}
+}
+
+.slidein2 {
+	animation: slideIn2 2.5s cubic-bezier(0.25, 1, 0.5, 1) 1 forwards;
+}
+
+@keyframes slideIn2 {
+	0% {
+		transform: translateX(180px);
+		opacity: 0;
+	}
+
+	100% {
+		transform: translateX(0);
+	}
+
+	40%,
+	100% {
+		opacity: 1;
+	}
+}
+
+
+.poyopoyo {
+	animation: poyopoyo 2s ease-out infinite;
+	opacity: 1;
+}
+
+@keyframes poyopoyo {
+
+	0%,
+	40%,
+	60%,
+	80% {
+		transform: scale(1.0);
+	}
+
+	50%,
+	70% {
+		transform: scale(0.95);
+	}
+}
+
+
+/* -------------------- reflection --------------------*/
+.reflection {
+	display: inline-block;
+	position: relative;
+	overflow: hidden;
+}
+
+.reflection:after {
+	content: "";
+	height: 100%;
+	width: 40px;
+	position: absolute;
+	top: -180px;
+	left: 0;
+	background-color: #fff;
+	opacity: 0;
+	-webkit-transform: rotate(45deg);
+	-webkit-animation: reflection 2s ease-in-out infinite;
+}
+
+@keyframes reflection {
+	0% {
+		-webkit-transform: scale(0) rotate(45deg);
+		opacity: 0;
+	}
+
+	80% {
+		-webkit-transform: scale(0) rotate(45deg);
+		opacity: 0.5;
+	}
+
+	81% {
+		-webkit-transform: scale(4) rotate(45deg);
+		opacity: 1;
+	}
+
+	100% {
+		-webkit-transform: scale(50) rotate(45deg);
+		opacity: 0;
+	}
+}
