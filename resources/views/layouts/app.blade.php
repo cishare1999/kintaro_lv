@@ -93,7 +93,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 	</div>
 
-  @if (Request::is('/') || Request::is('lp_jo') || Request::is('lp2seo') || Request::is('lp2afi') || Request::is('lp2lis') || Request::is('lp3') || Request::is('lp2seo1') || Request::is('lp2seo2') || Request::is('lp2seo3') || Request::is('lp2seo4') || Request::is('lp2seo5') || Request::is('lp2seo6') || Request::is('lp2lis2')  || Request::is('lp2lis3') )
+@if (
+    Request::is('/')
+    || Request::is('lp_jo')
+    || Request::is('lp2seo')
+    || Request::is('lp2afi')
+    || Request::is('lp2lis')
+    || Request::is('lp3')
+    || Request::is('lp_x')
+    || Request::is('lp2seo1')
+    || Request::is('lp2seo2')
+    || Request::is('lp2seo3')
+    || Request::is('lp2seo4')
+    || Request::is('lp2seo5')
+    || Request::is('lp2seo6')
+    || Request::is('lp2lis2')
+    || Request::is('lp2lis3')
+
+    {{-- 追加分 --}}
+    || Request::is('lp2afi-*')
+    || Request::is('lp2seo-*')
+    || Request::is('lp2seo1-*')
+    || Request::is('lp2seo2-*')
+    || Request::is('lp2seo3-*')
+    || Request::is('lp2seo4-*')
+    || Request::is('lp2seo5-*')
+    || Request::is('lp2seo6-*')
+)
 	<div class="s-fade-wrap sp-none">
 		<div class="mv_view">
 			<div class="mv_view-01 animate fade-in-from-bottom keyframe6 animation">
