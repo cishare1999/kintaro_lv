@@ -149,6 +149,7 @@ class AdminTotalizationController extends Controller
           'lp2'     => ['name' => 'A8'],
           'lp3'     => ['name' => 'LP3'],
           'lp4'     => ['name' => 'LP4'],
+          'lp_x'     => ['name' => 'LPX'],
 
           // 追加メディア
           'lp2seo'  => ['name' => 'LP2SEO'],
@@ -161,6 +162,31 @@ class AdminTotalizationController extends Controller
           'lp2seo5' => ['name' => 'LP2SEO5'],
           'lp2seo6' => ['name' => 'LP2SEO6'],
       ];
+
+        // --------------------------------------------------
+        // 追加メディアを自動生成 2026.08.04
+        // --------------------------------------------------
+        // lp2afi-1 ～ lp2afi-5
+        for ($i = 1; $i <= 5; $i++) {
+            $key = 'lp2afi-' . $i;
+            $mediaList[$key] = [ 'name' => 'LP2AFI-' . $i];
+        }
+        // lp2seo-1 ～ lp2seo-5
+        for ($i = 1; $i <= 5; $i++) {
+            $key = 'lp2seo-' . $i;
+            $mediaList[$key] = ['name' => 'LP2SEO-' . $i];
+        }
+        // lp2seo1-1 ～ lp2seo6-5
+        for ($seo = 1; $seo <= 6; $seo++) {
+            for ($i = 1; $i <= 5; $i++) {
+                $key = 'lp2seo' . $seo . '-' . $i;
+                $mediaList[$key] = ['name' => 'LP2SEO' . $seo . '-' . $i];
+            }
+        }
+
+
+
+
 
       // ============================
       // 初期表示
@@ -205,24 +231,13 @@ class AdminTotalizationController extends Controller
       foreach ($mediaList as $key => $m) {
           if ($key === 'null') {
               $selects[] = "
-                SUM(
-                  CASE
-                    WHEN a.from_url IS NULL OR a.from_url = ''
-                    THEN 1 ELSE 0
-                  END
-                ) AS {$m['name']},
-                SUM(
-                  CASE
-                    WHEN (a.from_url IS NULL OR a.from_url = '')
-                        AND b.status_total='代金振込済'
-                    THEN 1 ELSE 0
-                  END
-                ) AS {$m['name']}振込
+                  IFNULL(SUM(a.from_url IS NULL),0) AS `{$m['name']}`,
+                  IFNULL(SUM(a.from_url IS NULL AND b.status_total='代金振込済'),0) AS `{$m['name']}振込`
               ";
           } else {
               $selects[] = "
-                  IFNULL(SUM(a.from_url=?),0) AS {$m['name']},
-                  IFNULL(SUM(a.from_url=? AND b.status_total='代金振込済'),0) AS {$m['name']}振込
+                  IFNULL(SUM(a.from_url=?),0) AS `{$m['name']}`,
+                  IFNULL(SUM(a.from_url=? AND b.status_total='代金振込済'),0) AS `{$m['name']}振込`
               ";
               $bindings[] = $key;
               $bindings[] = $key;
@@ -251,20 +266,12 @@ class AdminTotalizationController extends Controller
 
       foreach ($mediaList as $key => $m) {
           if ($key === 'null') {
-              $selects2[] = "
-                  SUM(
-                    CASE
-                      WHEN a.from_url IS NULL OR a.from_url = ''
-                      THEN 1 ELSE 0
-                    END
-                  ) AS {$m['name']}
-              ";
+              $selects2[] = "IFNULL(SUM(a.from_url IS NULL),0) AS `{$m['name']}`";
           } else {
-              $selects2[] = "SUM(a.from_url = ?) AS {$m['name']}";
+              $selects2[] = "IFNULL(SUM(a.from_url=?),0) AS `{$m['name']}`";
               $bindings2[] = $key;
           }
       }
-
 
       $bindings2 = array_merge($bindings2, [$st_h, $fn_h]);
 
@@ -285,7 +292,6 @@ class AdminTotalizationController extends Controller
           'mediaList'
       ));
   }
-
 
 
 

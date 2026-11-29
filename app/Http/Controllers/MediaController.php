@@ -99,6 +99,29 @@ class MediaController extends Controller
           'lp2seo6' => 'LP2SEO6',
       ];
 
+      // --------------------------------------------------
+      // 追加メディアを自動生成 2026.08.04
+      // --------------------------------------------------
+      // lp2afi-1 ～ lp2afi-5
+      for ($i = 1; $i <= 5; $i++) {
+          $key = 'lp2afi-' . $i;
+          $mediaList[$key] = 'LP2AFI-' . $i;
+      }
+      // lp2seo-1 ～ lp2seo-5
+      for ($i = 1; $i <= 5; $i++) {
+          $key = 'lp2seo-' . $i;
+          $mediaList[$key] = 'LP2SEO-' . $i;
+      }
+      // lp2seo1-1 ～ lp2seo6-5
+      for ($seo = 1; $seo <= 6; $seo++) {
+          for ($i = 1; $i <= 5; $i++) {
+              $key = 'lp2seo' . $seo . '-' . $i;
+              $mediaList[$key] = 'LP2SEO' . $seo . '-' . $i;
+          }
+      }
+
+
+
       /* =========================
         初期表示
       ========================= */
@@ -123,7 +146,7 @@ class MediaController extends Controller
       $bindings = [];
 
       foreach ($mediaList as $key => $label) {
-          $selects[]  = "IFNULL(SUM(a.from_url = ?),0) AS {$label}";
+          $selects[] = "IFNULL(SUM(a.from_url = ?),0) AS `{$label}`";
           $bindings[] = $key;
       }
 
@@ -169,8 +192,8 @@ class MediaController extends Controller
       $bindings2 = [];
 
       foreach ($mediaList as $key => $label) {
-          $selects2[] = "IFNULL(SUM(a.from_url = ?),0) AS {$label}";
-          $selects2[] = "IFNULL(SUM(a.from_url = ? AND b.status_total='代金振込済'),0) AS {$label}振込";
+          $selects2[] = "IFNULL(SUM(a.from_url = ?),0) AS `{$label}`";
+          $selects2[] = "IFNULL(SUM(a.from_url = ? AND b.status_total='代金振込済'),0) AS `{$label}振込`";
           $bindings2[] = $key;
           $bindings2[] = $key;
       }
